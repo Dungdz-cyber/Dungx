@@ -1,0 +1,197 @@
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "DungDzHubGui"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+-- Toggle Button
+local ToggleBtn = Instance.new("TextButton")
+ToggleBtn.Name = "ToggleBtn"
+ToggleBtn.Size = UDim2.new(0, 60, 0, 60)
+ToggleBtn.Position = UDim2.new(0.01, 0, 0.05, 0)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 200)
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 100)
+ToggleBtn.Text = "⚡"
+ToggleBtn.TextSize = 32
+ToggleBtn.Font = Enum.Font.GothamBold
+ToggleBtn.BorderSizePixel = 0
+ToggleBtn.Parent = ScreenGui
+
+local ToggleCorner = Instance.new("UICorner")
+ToggleCorner.CornerRadius = UDim.new(0, 15)
+ToggleCorner.Parent = ToggleBtn
+
+-- Main Menu
+local MainMenu = Instance.new("Frame")
+MainMenu.Name = "MainMenu"
+MainMenu.Size = UDim2.new(0, 300, 0, 400)
+MainMenu.Position = UDim2.new(0.01, 0, 0.15, 0)
+MainMenu.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+MainMenu.BorderSizePixel = 0
+MainMenu.Draggable = true
+MainMenu.Active = true
+MainMenu.Parent = ScreenGui
+MainMenu.Visible = false
+
+local MenuCorner = Instance.new("UICorner")
+MenuCorner.CornerRadius = UDim.new(0, 12)
+MenuCorner.Parent = MainMenu
+
+local MenuStroke = Instance.new("UIStroke")
+MenuStroke.Color = Color3.fromRGB(0, 200, 255)
+MenuStroke.Thickness = 2
+MenuStroke.Parent = MainMenu
+
+-- Menu Header
+local MenuHeader = Instance.new("Frame")
+MenuHeader.Size = UDim2.new(1, 0, 0, 50)
+MenuHeader.BackgroundColor3 = Color3.fromRGB(0, 150, 200)
+MenuHeader.BorderSizePixel = 0
+MenuHeader.Parent = MainMenu
+
+local HeaderCorner = Instance.new("UICorner")
+HeaderCorner.CornerRadius = UDim.new(0, 12)
+HeaderCorner.Parent = MenuHeader
+
+-- Header Text
+local HeaderText = Instance.new("TextLabel")
+HeaderText.Size = UDim2.new(1, -40, 1, 0)
+HeaderText.BackgroundTransparency = 1
+HeaderText.Text = "⚡ DŨNG DZ HUB"
+HeaderText.TextColor3 = Color3.fromRGB(255, 255, 255)
+HeaderText.TextSize = 14
+HeaderText.Font = Enum.Font.GothamBold
+HeaderText.TextXAlignment = Enum.TextXAlignment.Left
+HeaderText.Parent = MenuHeader
+
+-- Close Button
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(1, -35, 0, 10)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+CloseBtn.Text = "×"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextSize = 18
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.BorderSizePixel = 0
+CloseBtn.Parent = MenuHeader
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 6)
+CloseCorner.Parent = CloseBtn
+
+-- Content Frame
+local ContentScroll = Instance.new("ScrollingFrame")
+ContentScroll.Size = UDim2.new(1, 0, 1, -50)
+ContentScroll.Position = UDim2.new(0, 0, 0, 50)
+ContentScroll.BackgroundColor3 = Color3.fromRGB(25, 25, 35)
+ContentScroll.BorderSizePixel = 0
+ContentScroll.ScrollBarThickness = 5
+ContentScroll.ScrollBarImageColor3 = Color3.fromRGB(0, 200, 255)
+ContentScroll.Parent = MainMenu
+
+local ContentPadding = Instance.new("UIPadding")
+ContentPadding.PaddingLeft = UDim.new(0, 10)
+ContentPadding.PaddingRight = UDim.new(0, 10)
+ContentPadding.PaddingTop = UDim.new(0, 10)
+ContentPadding.PaddingBottom = UDim.new(0, 10)
+ContentPadding.Parent = ContentScroll
+
+local ListLayout = Instance.new("UIListLayout")
+ListLayout.Padding = UDim.new(0, 8)
+ListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+ListLayout.Parent = ContentScroll
+
+-- Hubs
+local Hubs = {
+    {Name = "🐉 Vua Hub", URL = "https://raw.githubusercontent.com/hihiUGI/ubiquitous-octo-fortnight/refs/heads/main/vudatdz.txt"},
+    {Name = "🔥 Dragon Hub", URL = "https://raw.githubusercontent.com/dragonhubdev/dragonwitheveryone/refs/heads/main/Main-Premium.lua"},
+    {Name = "✨ Zen Hub", URL = "https://raw.githubusercontent.com/Itz-Npg/Roblox-Script/main/zenhubbf.lua"},
+    {Name = "🌙 Night Hub", URL = "https://raw.githubusercontent.com/Dev-NightMystic/Bloxfruits/refs/heads/main/Script.lua"},
+    {Name = "💎 Kaitun Hub", URL = "https://raw.githubusercontent.com/Dev-BlueX/BlueX-Hub/refs/heads/main/KaitunBloxFruits.lua"},
+    {Name = "🎯 Maru Hub", URL = "https://raw.githubusercontent.com/longhihilonghihi-hub/MaruHubV1/refs/heads/main/MainV1.Lua"},
+    {Name = "🍌 Banana Hub", URL = "https://raw.githubusercontent.com/aloaloalo322/sssdas/refs/heads/main/cc"},
+    {Name = "🎪 Tudammod", URL = "https://raw.githubusercontent.com/TumadamMod/cwertyur/refs/heads/main/TumadamEng.lua"},
+    {Name = "👑 Realkid Hub", URL = "https://raw.githubusercontent.com/realkidhub/realkid/refs/heads/main/main.lua"}
+}
+
+-- Create Hub Buttons
+for _, hub in ipairs(Hubs) do
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(1, 0, 0, 35)
+    Btn.BackgroundColor3 = Color3.fromRGB(35, 35, 50)
+    Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    Btn.Text = hub.Name
+    Btn.TextSize = 11
+    Btn.Font = Enum.Font.Gotham
+    Btn.BorderSizePixel = 0
+    Btn.Parent = ContentScroll
+    
+    local BtnCorner = Instance.new("UICorner")
+    BtnCorner.CornerRadius = UDim.new(0, 8)
+    BtnCorner.Parent = Btn
+    
+    local BtnStroke = Instance.new("UIStroke")
+    BtnStroke.Color = Color3.fromRGB(0, 180, 220)
+    BtnStroke.Thickness = 1
+    BtnStroke.Parent = Btn
+    
+    Btn.MouseEnter:Connect(function()
+        Btn.BackgroundColor3 = Color3.fromRGB(0, 150, 200)
+    end)
+    
+    Btn.MouseLeave:Connect(function()
+        Btn.BackgroundColor3 = Color3.fromRGB(35, 35, 50)
+    end)
+    
+    Btn.MouseButton1Click:Connect(function()
+        Btn.Text = "⏳ Loading..."
+        Btn.TextColor3 = Color3.fromRGB(200, 200, 0)
+        
+        task.wait(0.3)
+        
+        local ok = pcall(function()
+            loadstring(game:HttpGet(hub.URL, true))()
+        end)
+        
+        if ok then
+            Btn.Text = "✅ Loaded"
+            Btn.TextColor3 = Color3.fromRGB(100, 255, 100)
+            task.wait(1.5)
+        else
+            Btn.Text = "❌ Error"
+            Btn.TextColor3 = Color3.fromRGB(255, 100, 100)
+            task.wait(1.5)
+        end
+        
+        Btn.Text = hub.Name
+        Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    end)
+end
+
+-- Toggle Button Click
+ToggleBtn.MouseButton1Click:Connect(function()
+    MainMenu.Visible = not MainMenu.Visible
+    if MainMenu.Visible then
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 100)
+    else
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 200)
+    end
+end)
+
+-- Close Button Click
+CloseBtn.MouseButton1Click:Connect(function()
+    MainMenu.Visible = false
+    ToggleBtn.BackgroundColor3 = Color3.fromRGB(0, 150, 200)
+end)
+
+-- Update scroll size
+game:GetService("RunService").RenderStepped:Connect(function()
+    ContentScroll.CanvasSize = UDim2.new(0, 0, 0, math.max(ListLayout.AbsoluteContentSize.Y + 20, 1))
+end)
+
+print("✅ DŨNG DZ HUB READY")
